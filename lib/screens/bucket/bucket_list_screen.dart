@@ -5,6 +5,7 @@ import '../../models/bucket_item.dart';
 import '../../state/life_controller.dart';
 import '../../theme/icons.dart';
 import '../../theme/theme.dart';
+import '../../widgets/ad_banner.dart';
 import '../../widgets/bucket.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/inputs.dart';
@@ -65,6 +66,7 @@ class _BucketListScreenState extends State<BucketListScreen> {
           onPressed: () => Navigator.maybePop(context),
         ),
       ),
+      bottomNavigationBar: const AdBanner(),
       body: SafeArea(
         top: false,
         child: Column(

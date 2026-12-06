@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import 'screens/home/home_screen.dart';
 import 'screens/onboarding/onboarding_flow.dart';
+import 'services/ads.dart';
 import 'services/profile_store.dart';
 import 'services/widget_sync.dart';
 import 'state/life_controller.dart';
@@ -24,6 +25,7 @@ Future<void> main() async {
       child: const LifeMeterApp(),
     ),
   );
+  Ads.start();
 }
 
 class LifeMeterApp extends StatelessWidget {
