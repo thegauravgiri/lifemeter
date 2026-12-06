@@ -31,5 +31,12 @@
     <string name="weeks_widget_description">Every week of your life. This one in pink, and every week with a memory.</string>
     <string name="weeks_widget_summary">week %1$s · %2$s left</string>
     <string name="widget_empty">Open LifeMeter to start your count.</string>
+    <string name="quote_widget_title">For today</string>
+    <string name="quote_widget_description">A line about time, new every day.</string>
+    <string name="quote_author">— %1$s</string>
+    <string name="quote_author_zen">— %1$s · ZenQuotes</string>
+    <string name="quote_credit">Quotes by ZenQuotes</string>
+    <string name="quote_default_text">While we are postponing, life speeds by.</string>
+    <string name="quote_default_author">Seneca</string>
     <dimen name="lm_widget_radius">24dp</dimen>
 </resources>

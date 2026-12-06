@@ -181,6 +181,12 @@ class SettingsScreen extends StatelessWidget {
                   _addWidget(context, controller, HomeWidgetKind.countdown),
             ),
             _Row(
+              label: 'Add the quote widget',
+              value: 'A line about time, new every day',
+              onTap: () =>
+                  _addWidget(context, controller, HomeWidgetKind.quote),
+            ),
+            _Row(
               label: 'Countdown widget shows',
               value: controller.widgetUnit == WidgetUnit.clock
                   ? 'Life clock'

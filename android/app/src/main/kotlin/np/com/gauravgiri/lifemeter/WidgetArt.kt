@@ -22,6 +22,40 @@ import kotlin.math.sin
  * light/dark mode without a redraw.
  */
 object WidgetArt {
+    /** A quote for the widgets; [zen] means it came from ZenQuotes and needs its credit. */
+    data class DayQuote(val text: String, val author: String, val zen: Boolean)
+
+    /**
+     * Today's quote: the one the app saved today if there is one, otherwise
+     * a bundled offline line picked by date (the same rule as
+     * QuoteService.fallbackFor in the app), otherwise a built-in line.
+     */
+    fun quoteOfDay(context: Context, data: android.content.SharedPreferences): DayQuote {
+        val now = Calendar.getInstance()
+        val day = String.format(
+            java.util.Locale.ROOT, "%04d-%02d-%02d",
+            now.get(Calendar.YEAR), now.get(Calendar.MONTH) + 1, now.get(Calendar.DAY_OF_MONTH),
+        )
+        val text = data.getString("lm_quote_text", null).orEmpty().trim()
+        val author = data.getString("lm_quote_author", null).orEmpty().trim()
+        if (data.getString("lm_quote_day", null) == day && text.isNotEmpty()) {
+            return DayQuote(text, author, data.getString("lm_quote_zen", null) == "1")
+        }
+        runCatching {
+            val list = org.json.JSONArray(data.getString("lm_quote_fallback", null) ?: "[]")
+            if (list.length() > 0) {
+                val i = (now.get(Calendar.DAY_OF_YEAR) - 1 + now.get(Calendar.YEAR)) % list.length()
+                val q = list.getJSONArray(i)
+                return DayQuote(q.getString(0), q.getString(1), false)
+            }
+        }
+        return DayQuote(
+            context.getString(R.string.quote_default_text),
+            context.getString(R.string.quote_default_author),
+            false,
+        )
+    }
+
     const val KEY_BIRTH = "lm_birth_ms"
     const val KEY_END = "lm_end_ms"
     const val DAY_MS = 86_400_000L

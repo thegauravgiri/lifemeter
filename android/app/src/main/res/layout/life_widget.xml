@@ -251,6 +251,38 @@
                     android:textSize="15sp"
                     android:textStyle="bold" />
             </LinearLayout>
+            <!-- Quote of the day, in the same height as a count: the text
+                 shrinks to fit the 48dp number slot. -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/slide_quote_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:autoSizeMaxTextSize="18sp"
+                    android:autoSizeMinTextSize="11sp"
+                    android:autoSizeTextType="uniform"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center_vertical"
+                    android:includeFontPadding="false"
+                    android:maxLines="3"
+                    android:textColor="@color/lm_widget_number"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/slide_quote_author"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                    android:textColor="@color/lm_widget_muted"
+                    android:textSize="15sp" />
+            </LinearLayout>
         </ViewFlipper>
 
         <!-- Life progress: track, fill and "now" knob as white masks, tinted so they follow light/dark mode. -->
