@@ -38,7 +38,7 @@ LifeMeter maps your life onto a single day. If you've lived 45% of the years you
   The widgets resize down to two cells wide, so they fit side by side. They update on their own and follow light and dark mode.
 - **Quote of the day.** From [ZenQuotes](https://zenquotes.io/), fetched once a day; offline, a public-domain line about time.
 - **Quick onboarding.** About 30 seconds: birthday, country, sex, then the reveal. Your name and five optional health questions come after.
-- **Private.** No account, no servers, no ads and no tracking. Your answers stay on your device; the only network request is the daily quote.
+- **Private.** No account and no servers. Your answers stay on your device. The app is free, with a small Google AdMob banner at the bottom of Settings and the bucket list (never on the home screen or widgets).
 
 <p align="center">
   <img src="screenshots/tail-end.jpg" width="720" alt="The tail end: summers, weekends, full moons, books, New Year's Eves and sunrises"/>

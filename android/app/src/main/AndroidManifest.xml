@@ -1,12 +1,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- "Set as lock screen" (a normal permission, granted at install). -->
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
-    <!-- Only for the daily quote (zenquotes.io). No user data is sent. -->
+    <!-- The daily quote (zenquotes.io) and Google AdMob banner ads. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="@string/app_name"
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon">
+        <!-- AdMob app ID, set by admobAppId in android/gradle.properties. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -50,6 +54,17 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/life_clock_widget_info" />
+        </receiver>
+        <!-- Quote-of-the-day widget -->
+        <receiver
+            android:name=".LifeQuoteWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/quote_widget_info" />
         </receiver>
         <!-- Life-in-weeks widget -->
         <receiver

@@ -1,10 +1,13 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:home_widget/home_widget.dart';
 
 import '../models/life_estimate.dart';
+import 'quote_service.dart';
 
 /// The home-screen widgets LifeMeter offers.
-enum HomeWidgetKind { clock, countdown, weeks }
+enum HomeWidgetKind { clock, countdown, weeks, quote }
 
 /// Pushes the estimate to the Android home-screen widget.
 ///
@@ -16,6 +19,8 @@ class WidgetSync {
       'np.com.gauravgiri.lifemeter.LifeWeeksWidgetProvider';
   static const _clockProvider =
       'np.com.gauravgiri.lifemeter.LifeClockWidgetProvider';
+  static const _quoteProvider =
+      'np.com.gauravgiri.lifemeter.LifeQuoteWidgetProvider';
 
   bool get _supported =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
@@ -40,11 +45,45 @@ class WidgetSync {
       await HomeWidget.saveWidgetData<String>('lm_unit', unit);
       // Weeks with a memory, drawn pink on the weeks widget.
       await HomeWidget.saveWidgetData<String>('lm_marked', marked.join(','));
-      for (final p in [_provider, _weeksProvider, _clockProvider]) {
+      for (final p in [
+        _provider,
+        _weeksProvider,
+        _clockProvider,
+        _quoteProvider,
+      ]) {
         await HomeWidget.updateWidget(qualifiedAndroidName: p);
       }
     } catch (e) {
       debugPrint('Widget sync skipped: $e');
+    }
+  }
+
+  /// Gives the quote widget and the countdown slideshow today's quote.
+  ///
+  /// The bundled offline lines go along too: on days the app isn't opened,
+  /// the widgets pick one by date, the same way the app does offline.
+  Future<void> pushQuote(Quote quote, {DateTime? now}) async {
+    if (!_supported) return;
+    try {
+      final day = QuoteService.dayKey(now ?? DateTime.now());
+      await HomeWidget.saveWidgetData<String>('lm_quote_text', quote.text);
+      await HomeWidget.saveWidgetData<String>('lm_quote_author', quote.author);
+      await HomeWidget.saveWidgetData<String>(
+        'lm_quote_zen',
+        quote.fromZenQuotes ? '1' : '0',
+      );
+      await HomeWidget.saveWidgetData<String>('lm_quote_day', day);
+      await HomeWidget.saveWidgetData<String>(
+        'lm_quote_fallback',
+        jsonEncode([
+          for (final q in QuoteService.fallback) [q.text, q.author],
+        ]),
+      );
+      for (final p in [_provider, _quoteProvider]) {
+        await HomeWidget.updateWidget(qualifiedAndroidName: p);
+      }
+    } catch (e) {
+      debugPrint('Quote widget sync skipped: $e');
     }
   }
 
@@ -76,6 +115,7 @@ class WidgetSync {
           HomeWidgetKind.clock => _clockProvider,
           HomeWidgetKind.countdown => _provider,
           HomeWidgetKind.weeks => _weeksProvider,
+          HomeWidgetKind.quote => _quoteProvider,
         },
       );
     } catch (e) {

@@ -28,8 +28,19 @@ class QuoteService {
   static final _today = Uri.parse('https://zenquotes.io/api/today');
   static const _cacheKey = 'quote_of_day_v1';
 
-  Future<Quote> today({DateTime? now}) async {
+  static Future<Quote>? _pending;
+  static String? _pendingDay;
+
+  /// Today's quote. Callers on the same day share one fetch, so the home
+  /// screen and the widgets never make two requests.
+  Future<Quote> today({DateTime? now}) {
     final day = _dayKey(now ?? DateTime.now());
+    if (_pending != null && _pendingDay == day) return _pending!;
+    _pendingDay = day;
+    return _pending = _fetch(day, now);
+  }
+
+  Future<Quote> _fetch(String day, DateTime? now) async {
     final prefs = await SharedPreferences.getInstance();
     final cached = _decode(prefs.getString(_cacheKey), day);
     if (cached != null) return cached;
@@ -68,6 +79,9 @@ class QuoteService {
       return null;
     }
   }
+
+  /// The day key used for caching and by the widgets: yyyy-mm-dd.
+  static String dayKey(DateTime d) => _dayKey(d);
 
   static String _dayKey(DateTime d) =>
       '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';

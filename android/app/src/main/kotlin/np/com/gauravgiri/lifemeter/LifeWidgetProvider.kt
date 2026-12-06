@@ -109,6 +109,12 @@ class LifeWidgetProvider : HomeWidgetProvider() {
         views.setViewVisibility(R.id.single, if (slideshow) View.GONE else View.VISIBLE)
         if (slideshow) {
             fillSlides(context, views, fraction, remaining, secondsLabel)
+            val quote = WidgetArt.quoteOfDay(context, data)
+            views.setTextViewText(R.id.slide_quote_text, "\u201C${quote.text}\u201D")
+            views.setTextViewText(
+                R.id.slide_quote_author,
+                context.getString(if (quote.zen) R.string.quote_author_zen else R.string.quote_author, quote.author),
+            )
         } else if (unit == UNIT_SECONDS && !bonus) {
             // A system Chronometer counts down live; widget updates alone
             // can't tick every second.

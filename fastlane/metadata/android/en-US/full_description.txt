@@ -36,7 +36,7 @@ HONEST NUMBERS
 Your estimate starts from life expectancy for your country and sex: World Bank / UN data for 217 countries. Five optional, research-backed questions (smoking, activity, alcohol, weight, diet) refine it. You see a range, never a date, and the full method and sources are in the app.
 
 PRIVATE BY DESIGN
-No account. No ads. No tracking. Your answers stay on your phone, and you can erase everything from Settings.
+No account. Your answers stay on your phone, and you can erase everything from Settings. Free, with a small banner ad only in Settings and the bucket list, never on your countdown or widgets.
 
 Set up in 30 seconds: your birthday, your country, and you'll see your time.
 

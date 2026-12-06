@@ -4,10 +4,13 @@ import 'package:provider/provider.dart';
 
 import '../../data/countries.dart';
 import '../../data/site.dart';
+import '../../models/profile.dart';
+import '../../services/ads.dart';
 import '../../services/widget_sync.dart';
 import '../../state/life_controller.dart';
 import '../../theme/icons.dart';
 import '../../theme/theme.dart';
+import '../../widgets/ad_banner.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/logo_mark.dart';
 import '../bucket/bucket_list_screen.dart';
@@ -25,6 +28,19 @@ class SettingsScreen extends StatelessWidget {
     final controller = context.watch<LifeController>();
     final profile = controller.profile;
     if (profile == null) return const Scaffold();
+    return ValueListenableBuilder<bool>(
+      valueListenable: Ads.privacyChoicesRequired,
+      builder: (context, privacyChoices, _) =>
+          _build(context, controller, profile, privacyChoices),
+    );
+  }
+
+  Widget _build(
+    BuildContext context,
+    LifeController controller,
+    Profile profile,
+    bool privacyChoices,
+  ) {
     final country = countryByCode(profile.countryCode);
     final answered = profile.lifestyle.length;
     final t = context.type;
@@ -38,6 +54,7 @@ class SettingsScreen extends StatelessWidget {
           onPressed: () => Navigator.maybePop(context),
         ),
       ),
+      bottomNavigationBar: const AdBanner(),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(
           LMSpace.gutter,
@@ -164,6 +181,12 @@ class SettingsScreen extends StatelessWidget {
                   _addWidget(context, controller, HomeWidgetKind.countdown),
             ),
             _Row(
+              label: 'Add the quote widget',
+              value: 'A line about time, new every day',
+              onTap: () =>
+                  _addWidget(context, controller, HomeWidgetKind.quote),
+            ),
+            _Row(
               label: 'Countdown widget shows',
               value: controller.widgetUnit == WidgetUnit.clock
                   ? 'Life clock'
@@ -192,6 +215,12 @@ class SettingsScreen extends StatelessWidget {
               value: 'Your answers stay on this device',
               onTap: () => openSite(context, Site.privacy),
             ),
+            if (privacyChoices)
+              const _Row(
+                label: 'Privacy choices',
+                value: 'Change how ads use your data',
+                onTap: Ads.showPrivacyChoices,
+              ),
             _Row(
               label: 'Terms of use',
               value: Site.host,
